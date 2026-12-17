@@ -11,12 +11,12 @@ private theorem stern_eq_upstream (n : ℕ) : stern n = DingThueMorse.stern n :=
   induction n using Nat.strong_induction_on with
   | h n ih =>
     cases n with
-    | zero => rw [stern.eq_1, DingThueMorse.stern.eq_1]
+    | zero => simp only [DingThueMorseMahler.stern, DingThueMorse.stern]
     | succ n =>
       cases n with
-      | zero => rw [stern.eq_2, DingThueMorse.stern.eq_2]
+      | zero => simp only [DingThueMorseMahler.stern, DingThueMorse.stern]
       | succ m =>
-        rw [stern.eq_3, DingThueMorse.stern.eq_3]
+        simp only [DingThueMorseMahler.stern, DingThueMorse.stern]
         by_cases he : (m + 2) % 2 = 0
         · simp only [if_pos he]
           exact ih _ (by omega)
