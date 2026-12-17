@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $s=s_{\\mathrm{TM}}\\colon\\mathbb N\\to\\mathbb N$ be the sequence with $s(0)=0$ and $s(1)=1$ and with the following recursion for every $n\\ge 1$.",
+      "id": "recurrence",
+      "lean_fragment": "def DingThueMorseMahler.stern : ℕ → ℕ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 =>\n    if (n + 2) % 2 = 0 then DingThueMorseMahler.stern ((n + 2) / 2)\n    else\n      let m := (n + 2) / 2\n      DingThueMorseMahler.stern m + 2 * DingThueMorseMahler.stern (m + DingThueMorseMahler.stern m % 2) + 1\ntermination_by n => n\ndecreasing_by all_goals omega\n\nnoncomputable def DingThueMorseMahler.series : PowerSeries ℚ :=\n  PowerSeries.mk fun n => (DingThueMorseMahler.stern n : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "To specify the candidate operator, use the state $\\bigl(s(n),s(2n+1),s(4n+1),s(4n+3),s(8n+5)\\bigr)^{\\mathsf T}$ and the digit matrices of Proposition 13.",
+      "id": "operator",
+      "lean_fragment": "private def DingThueMorseMahler.evenDigit : Matrix (Fin 5) (Fin 5) ℚ :=\n  !![1,0,0,0,0; 0,0,1,0,0; 0,-2,3,0,0;\n     -3/2,-3/2,9/2,-1,1/2; -3,0,6,-4,2]\n\nprivate def DingThueMorseMahler.oddDigit : Matrix (Fin 5) (Fin 5) ℚ :=\n  !![0,1,0,0,0; 0,0,0,1,0; 0,0,0,0,1; 0,0,-1,1,1; -3,0,1,3,0]\n\nprivate def DingThueMorseMahler.transition {R : Type*} [CommRing R] [Algebra ℚ R] (x : R) :\n    Matrix (Fin 5) (Fin 5) R :=\n  DingThueMorseMahler.evenDigit.map (algebraMap ℚ R) + x • DingThueMorseMahler.oddDigit.map (algebraMap ℚ R)\n\nprivate def DingThueMorseMahler.constantRow : Fin 5 → ℚ := ![4,0,0,0,0]\n\nprivate def DingThueMorseMahler.linearRow : Fin 5 → ℚ := ![-3,-3,5,-4,1]\n\nprivate def DingThueMorseMahler.generator {R : Type*} [CommRing R] [Algebra ℚ R] (x : R) : Fin 5 → R :=\n  (algebraMap ℚ R ∘ DingThueMorseMahler.constantRow) + x • (algebraMap ℚ R ∘ DingThueMorseMahler.linearRow)\n\nprivate def DingThueMorseMahler.outputRow {R : Type*} [Zero R] [One R] : Fin 5 → R := ![1,0,0,0,0]\n\nprivate def DingThueMorseMahler.observation {R : Type*} [CommRing R] [Algebra ℚ R] (x : R) :\n    (s : ℕ) → Matrix (Fin (s + 1)) (Fin 5) R\n  | 0 => of fun _ => DingThueMorseMahler.outputRow\n  | s+1 => of <| Fin.snoc (fun i => DingThueMorseMahler.observation x s i ᵥ* DingThueMorseMahler.transition (x^(2^s))) DingThueMorseMahler.outputRow\n\nprivate def DingThueMorseMahler.augmented {R : Type*} [CommRing R] [Algebra ℚ R] (x : R) (s : ℕ) :\n    Matrix (Fin (s + 2)) (Fin 5) R :=\n  of <| Fin.snoc (DingThueMorseMahler.observation x s)\n    (DingThueMorseMahler.generator (x ^ (2 ^ s)))\nprivate def DingThueMorseMahler.paddedAugmented {R : Type*} [CommRing R] [Algebra ℚ R] (x : R) :\n    Matrix (Fin 6) (Fin 6) R :=\n  of fun i => Fin.cons 0 (DingThueMorseMahler.augmented x 4 i)\n\nprivate noncomputable def DingThueMorseMahler.cofactorRow : Fin 6 → Polynomial ℚ :=\n  (DingThueMorseMahler.paddedAugmented (Polynomial.X : Polynomial ℚ)).adjugate 0\n\n/-- The five signed maximal minors attached to the observation rows at level four. -/\nnoncomputable def DingThueMorseMahler.thueMorseOperator : Fin 5 → Polynomial ℚ :=\n  DingThueMorseMahler.cofactorRow ∘ Fin.castSucc",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "an order-$k$ homogeneous scalar $2$-Mahler equation for $F$ in $\\mathbb Q[[x]]$. Prove that the least possible order for the fixed series $F$ below is four. The signed minors below give a candidate for the attaining equation. Prove that its leading coefficient is nonzero and that the displayed coefficients satisfy the equation.",
+      "id": "minimum",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  DingThueMorseMahler.exhibitingEquation DingThueMorseMahler.series ∧\n    IsLeast (DingThueMorseMahler.homogeneousMahlerOrders DingThueMorseMahler.series) 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-74d70015dea35bff37d79f047f491e8569b5060b",
+  "reading": {
+    "en": {
+      "contribution": "Verify the exact operator identity, its nonzero leading coefficient, and the least possible order.",
+      "credit": "Yubo Ding posed Question 5 and supplied the recurrence. The pinned Trureturing development gives the attaining operator and the proof of minimality.",
+      "motivation": "Determine the minimal scalar homogeneous equation for Ding’s Thue–Morse-coupled Stern series.",
+      "statement": "For $k\\ge 0$, call\n\n$$\\sum_{i=0}^{k}p_i(x)F\\!\\left(x^{2^i}\\right)=0,\\qquad p_i\\in\\mathbb Q[x],\\quad p_k\\ne 0,$$\n\nan order-$k$ homogeneous scalar $2$-Mahler equation for $F$ in $\\mathbb Q[[x]]$. Prove that the least possible order for the fixed series $F$ below is four. The signed minors below give a candidate for the attaining equation. Prove that its leading coefficient is nonzero and that the displayed coefficients satisfy the equation.",
+      "title": "Minimum homogeneous Mahler order of Ding’s Thue–Morse-coupled Stern series"
+    },
+    "zh": {
+      "contribution": "核对指定方程、最高阶系数非零和最小阶数。",
+      "credit": "丁宇博提出原问并给出递推。所引固定版本的 Trureturing 给出达到最小阶数的算子及其证明。",
+      "motivation": "确定丁宇博所问的Thue–Morse 耦合的 Stern 级数的最低阶齐次标量方程。",
+      "statement": "对 $k\\ge 0$，若在 $\\mathbb Q[[x]]$ 中有\n\n$$\\sum_{i=0}^{k}p_i(x)F\\!\\left(x^{2^i}\\right)=0,\\qquad p_i\\in\\mathbb Q[x],\\quad p_k\\ne 0,$$\n\n则称该式为 $F$ 的 $k$ 阶齐次标量 $2$-Mahler 方程。证明下述固定级数 $F$ 的最小阶为四。下文的带符号子式给出了达到该阶的候选方程。 证明给出的最高阶系数非零，且这些系数确实使方程成立。",
+      "title": "Ding 的 Thue–Morse 耦合 Stern 级数的最小齐次 Mahler 阶"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-183115-3A7C-ThueMorseCoupledSternMinimumMahlerEquation",
+  "review_scope": {
+    "boundary_cases": "The initial indices zero and one and the competing order zero are included. The empty observation product is the output row.",
+    "correspondence": {
+      "conclusion": "The proposed result exhibits an order-4 equation and states minimality.",
+      "correspondence": "The recursion, coefficient cast, adjugate formula, relation, and least element encode the displayed formulas.",
+      "definitions": "Natural indices, rational formal power series, substitutions by powers of two, and signed cofactors match the frozen manuscript.",
+      "hypotheses": "Fix the named series and interpret minimal as least order of a scalar homogeneous equation.",
+      "reviewer": "site-review-fRw5L-U_frERD8D7VDWXniaxYpn7cK-8nk7iTlVs9Q0",
+      "scope": "One named series and its scalar equation in Question 5.",
+      "source_statement": "Ding’s Question 5 on page 41 asks for a least order equation for the Thue–Morse-coupled Stern series. The defining recurrence is on page 34."
+    },
+    "dependencies": "Mathlib is used in the frozen target. The pinned Trureturing development is cited as a separate solution.",
+    "domains": "Natural indices and rational coefficients. The competing order ranges over the naturals.",
+    "nonvacuity": "The recurrence produces values from smaller indices, and the stated operator supplies a concrete witness.",
+    "preparer": "site-publication-74d70015dea35bff37d79f047f491e8569b5060b",
+    "reviewer": "site-review-fRw5L-U_frERD8D7VDWXniaxYpn7cK-8nk7iTlVs9Q0",
+    "source_sha256": "547b0bdc9eeb046db136919a182c3d11dc5a5cabbc78286d3ab24bd437f06818",
+    "target_digest": "3803d6fa425d4b2c44bb9c3a2eb05d21d35bc7051a6b22b5d5c04dc8eb303970"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yubo Ding"
+    ],
+    "locator": "Section 13, Question 5, page 41, the minimum-equation clause for the Thue–Morse-coupled Stern series. Equation 11.3 on page 34 defines the sequence. Proposition 13 and equation 11.10 on page 38 give the digit matrices.",
+    "path": "README.md",
+    "prior_credit": "Yubo Ding posed Question 5 and gave the recurrence and digit matrices. The Trureturing proof merged in pull request 44647 supplies the signed-minor equation and proves the least order.",
+    "revision": "74d70015dea35bff37d79f047f491e8569b5060b",
+    "sha256": "547b0bdc9eeb046db136919a182c3d11dc5a5cabbc78286d3ab24bd437f06818"
+  },
+  "source_digest": "547b0bdc9eeb046db136919a182c3d11dc5a5cabbc78286d3ab24bd437f06818",
+  "sources": {
+    "README.md": {
+      "sha256": "547b0bdc9eeb046db136919a182c3d11dc5a5cabbc78286d3ab24bd437f06818"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix\nopen Matrix\n\n\n/-- The natural-valued sequence in Ding's equation (11.3). -/\ndef DingThueMorseMahler.stern : ℕ → ℕ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 =>\n    if (n + 2) % 2 = 0 then DingThueMorseMahler.stern ((n + 2) / 2)\n    else\n      let m := (n + 2) / 2\n      DingThueMorseMahler.stern m + 2 * DingThueMorseMahler.stern (m + DingThueMorseMahler.stern m % 2) + 1\ntermination_by n => n\ndecreasing_by all_goals omega\n\nnoncomputable def DingThueMorseMahler.series : PowerSeries ℚ :=\n  PowerSeries.mk fun n => (DingThueMorseMahler.stern n : ℚ)\n\ndef DingThueMorseMahler.HasHomogeneousMahlerOrder (f : PowerSeries ℚ) (k : ℕ) : Prop :=\n  ∃ p : Fin (k + 1) → Polynomial ℚ, p (Fin.last k) ≠ 0 ∧\n    (∑ i : Fin (k + 1), (p i : PowerSeries ℚ) *\n      PowerSeries.expand (2 ^ i.val) (pow_ne_zero _ (by decide)) f) = 0\n\ndef DingThueMorseMahler.homogeneousMahlerOrders (f : PowerSeries ℚ) : Set ℕ :=\n  {k | DingThueMorseMahler.HasHomogeneousMahlerOrder f k}\n\nprivate def DingThueMorseMahler.evenDigit : Matrix (Fin 5) (Fin 5) ℚ :=\n  !![1,0,0,0,0; 0,0,1,0,0; 0,-2,3,0,0;\n     -3/2,-3/2,9/2,-1,1/2; -3,0,6,-4,2]\n\nprivate def DingThueMorseMahler.oddDigit : Matrix (Fin 5) (Fin 5) ℚ :=\n  !![0,1,0,0,0; 0,0,0,1,0; 0,0,0,0,1; 0,0,-1,1,1; -3,0,1,3,0]\n\nprivate def DingThueMorseMahler.transition {R : Type*} [CommRing R] [Algebra ℚ R] (x : R) :\n    Matrix (Fin 5) (Fin 5) R :=\n  DingThueMorseMahler.evenDigit.map (algebraMap ℚ R) + x • DingThueMorseMahler.oddDigit.map (algebraMap ℚ R)\n\nprivate def DingThueMorseMahler.constantRow : Fin 5 → ℚ := ![4,0,0,0,0]\n\nprivate def DingThueMorseMahler.linearRow : Fin 5 → ℚ := ![-3,-3,5,-4,1]\n\nprivate def DingThueMorseMahler.generator {R : Type*} [CommRing R] [Algebra ℚ R] (x : R) : Fin 5 → R :=\n  (algebraMap ℚ R ∘ DingThueMorseMahler.constantRow) + x • (algebraMap ℚ R ∘ DingThueMorseMahler.linearRow)\n\nprivate def DingThueMorseMahler.outputRow {R : Type*} [Zero R] [One R] : Fin 5 → R := ![1,0,0,0,0]\n\nprivate def DingThueMorseMahler.observation {R : Type*} [CommRing R] [Algebra ℚ R] (x : R) :\n    (s : ℕ) → Matrix (Fin (s + 1)) (Fin 5) R\n  | 0 => of fun _ => DingThueMorseMahler.outputRow\n  | s+1 => of <| Fin.snoc (fun i => DingThueMorseMahler.observation x s i ᵥ* DingThueMorseMahler.transition (x^(2^s))) DingThueMorseMahler.outputRow\n\nprivate def DingThueMorseMahler.augmented {R : Type*} [CommRing R] [Algebra ℚ R] (x : R) (s : ℕ) :\n    Matrix (Fin (s + 2)) (Fin 5) R :=\n  of <| Fin.snoc (DingThueMorseMahler.observation x s)\n    (DingThueMorseMahler.generator (x ^ (2 ^ s)))\nprivate def DingThueMorseMahler.paddedAugmented {R : Type*} [CommRing R] [Algebra ℚ R] (x : R) :\n    Matrix (Fin 6) (Fin 6) R :=\n  of fun i => Fin.cons 0 (DingThueMorseMahler.augmented x 4 i)\n\nprivate noncomputable def DingThueMorseMahler.cofactorRow : Fin 6 → Polynomial ℚ :=\n  (DingThueMorseMahler.paddedAugmented (Polynomial.X : Polynomial ℚ)).adjugate 0\n\n/-- The five signed maximal minors attached to the observation rows at level four. -/\nnoncomputable def DingThueMorseMahler.thueMorseOperator : Fin 5 → Polynomial ℚ :=\n  DingThueMorseMahler.cofactorRow ∘ Fin.castSucc\n\ndef DingThueMorseMahler.exhibitingEquation (f : PowerSeries ℚ) : Prop :=\n  DingThueMorseMahler.thueMorseOperator (Fin.last 4) ≠ 0 ∧\n    (∑ i : Fin 5, (DingThueMorseMahler.thueMorseOperator i : PowerSeries ℚ) *\n      PowerSeries.expand (2 ^ i.val) (pow_ne_zero _ (by decide)) f) = 0\n\n\ndef wishpool_target_prop : Prop :=\n  DingThueMorseMahler.exhibitingEquation DingThueMorseMahler.series ∧\n    IsLeast (DingThueMorseMahler.homogeneousMahlerOrders DingThueMorseMahler.series) 4\n",
+    "state": "preparing",
+    "target_digest": "3803d6fa425d4b2c44bb9c3a2eb05d21d35bc7051a6b22b5d5c04dc8eb303970"
+  },
+  "target_id": "proposition"
+}

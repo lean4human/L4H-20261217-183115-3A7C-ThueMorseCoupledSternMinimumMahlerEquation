@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The initial values at zero and one are explicit. Order zero is included among the competing orders.",
+      "clause": "recurrence",
+      "conclusion": "The target includes an explicit order-4 identity and excludes all lower orders.",
+      "definitions": "A natural-valued sequence determines a rational formal power series by coefficientwise cast.",
+      "dependencies": "The frozen target uses Mathlib formal series, finite matrices, and polynomials. The prior solution is the cited fixed Trureturing development.",
+      "hypotheses": "The problem fixes the series and uses scalar homogeneous relations with rational polynomial coefficients.",
+      "nonvacuity": "The recurrence at a new positive index uses smaller indices. The exhibited operator has a separate nonzero leading-coefficient requirement.",
+      "quantifiers": "The two initial values are fixed and the recurrence applies at every positive parent index.",
+      "scope_and_credit": "Yubo Ding posed Question 5 and defined the Thue–Morse-coupled Stern series. The cited formal development supplies the operator and minimality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial values at zero and one are explicit. Order zero is included among the competing orders.",
+      "clause": "operator",
+      "conclusion": "The target includes an explicit order-4 identity and excludes all lower orders.",
+      "definitions": "The first adjugate row of the zero-padded matrix gives the signed minors with the original row order.",
+      "dependencies": "The frozen target uses Mathlib formal series, finite matrices, and polynomials. The prior solution is the cited fixed Trureturing development.",
+      "hypotheses": "The problem fixes the series and uses scalar homogeneous relations with rational polynomial coefficients.",
+      "nonvacuity": "The recurrence at a new positive index uses smaller indices. The exhibited operator has a separate nonzero leading-coefficient requirement.",
+      "quantifiers": "The finite indices run from zero to the displayed order, and the matrix rows use the displayed index order.",
+      "scope_and_credit": "Yubo Ding posed Question 5 and defined the Thue–Morse-coupled Stern series. The cited formal development supplies the operator and minimality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial values at zero and one are explicit. Order zero is included among the competing orders.",
+      "clause": "minimum",
+      "conclusion": "The target includes an explicit order-4 identity and excludes all lower orders.",
+      "definitions": "PowerSeries.expand performs substitution by the power of two. The coefficient at the last index is required to be nonzero.",
+      "dependencies": "The frozen target uses Mathlib formal series, finite matrices, and polynomials. The prior solution is the cited fixed Trureturing development.",
+      "hypotheses": "The problem fixes the series and uses scalar homogeneous relations with rational polynomial coefficients.",
+      "nonvacuity": "The recurrence at a new positive index uses smaller indices. The exhibited operator has a separate nonzero leading-coefficient requirement.",
+      "quantifiers": "All natural orders and all rational polynomial coefficients are in scope.",
+      "scope_and_credit": "Yubo Ding posed Question 5 and defined the Thue–Morse-coupled Stern series. The cited formal development supplies the operator and minimality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e3689c5b24e2731b609b57906b042b8a0ae4c3a868b9a44f49db17c5644ad5b9",
+  "repository": "lean4human/L4H-20261217-183115-3A7C-ThueMorseCoupledSternMinimumMahlerEquation",
+  "reviewer_operation": "site-review-fRw5L-U_frERD8D7VDWXniaxYpn7cK-8nk7iTlVs9Q0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The named recurrence comes from the fixed arXiv revision, equation on page 34. The scope is the minimum-equation clause in Question 5. The frozen target checks the stated attaining cofactor operator and the universal lower bound on competing orders.",
+  "source_digest": "547b0bdc9eeb046db136919a182c3d11dc5a5cabbc78286d3ab24bd437f06818",
+  "target_id": "proposition"
+}
