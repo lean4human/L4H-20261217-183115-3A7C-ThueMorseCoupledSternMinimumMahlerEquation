@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3803d6fa425d4b2c44bb9c3a2eb05d21d35bc7051a6b22b5d5c04dc8eb303970",
-      "source": {
-        "revision": "74d70015dea35bff37d79f047f491e8569b5060b",
-        "path": "README.md",
-        "sha256": "547b0bdc9eeb046db136919a182c3d11dc5a5cabbc78286d3ab24bd437f06818",
-        "authors": [
-          "Yubo Ding"
-        ],
-        "locator": "Section 13, Question 5, page 41, the minimum-equation clause for the Thue–Morse-coupled Stern series. Equation 11.3 on page 34 defines the sequence. Proposition 13 and equation 11.10 on page 38 give the digit matrices.",
-        "prior_credit": "Yubo Ding posed Question 5 and gave the recurrence and digit matrices. The Trureturing proof merged in pull request 44647 supplies the signed-minor equation and proves the least order."
-      },
       "reading": {
         "en": {
           "statement": "For $k\\ge 0$, call\n\n$$\\sum_{i=0}^{k}p_i(x)F\\!\\left(x^{2^i}\\right)=0,\\qquad p_i\\in\\mathbb Q[x],\\quad p_k\\ne 0,$$\n\nan order-$k$ homogeneous scalar $2$-Mahler equation for $F$ in $\\mathbb Q[[x]]$. Prove that the least possible order for the fixed series $F$ below is four. The signed minors below give a candidate for the attaining equation. Prove that its leading coefficient is nonzero and that the displayed coefficients satisfy the equation.",
@@ -35,7 +23,43 @@
           "title": "Ding 的 Thue–Morse 耦合 Stern 级数的最小齐次 Mahler 阶",
           "value": "固定递推式与标量方程的定义后，Lean 可检验该级数有四阶齐次方程，并排除所有更低的阶数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The initial indices zero and one and the competing order zero are included. The empty observation product is the output row.",
+        "correspondence": {
+          "conclusion": "The proposed result exhibits an order-4 equation and states minimality.",
+          "correspondence": "The recursion, coefficient cast, adjugate formula, relation, and least element encode the displayed formulas.",
+          "definitions": "Natural indices, rational formal power series, substitutions by powers of two, and signed cofactors match the frozen manuscript.",
+          "hypotheses": "Fix the named series and interpret minimal as least order of a scalar homogeneous equation.",
+          "reviewer": "site-review-fRw5L-U_frERD8D7VDWXniaxYpn7cK-8nk7iTlVs9Q0",
+          "scope": "One named series and its scalar equation in Question 5.",
+          "source_statement": "Ding’s Question 5 on page 41 asks for a least order equation for the Thue–Morse-coupled Stern series. The defining recurrence is on page 34."
+        },
+        "dependencies": "Mathlib is used in the frozen target. The pinned Trureturing development is cited as a separate solution.",
+        "domains": "Natural indices and rational coefficients. The competing order ranges over the naturals.",
+        "evidence": {
+          "audit_sha256": "d5be36675948ea30932de4434c55b391cb9cf16ffc73b8b0a11d2ee3dbcbbe52",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e3689c5b24e2731b609b57906b042b8a0ae4c3a868b9a44f49db17c5644ad5b9"
+        },
+        "nonvacuity": "The recurrence produces values from smaller indices, and the stated operator supplies a concrete witness.",
+        "preparer": "site-publication-74d70015dea35bff37d79f047f491e8569b5060b",
+        "reviewer": "site-review-fRw5L-U_frERD8D7VDWXniaxYpn7cK-8nk7iTlVs9Q0",
+        "source_sha256": "547b0bdc9eeb046db136919a182c3d11dc5a5cabbc78286d3ab24bd437f06818",
+        "target_digest": "3803d6fa425d4b2c44bb9c3a2eb05d21d35bc7051a6b22b5d5c04dc8eb303970"
+      },
+      "source": {
+        "authors": [
+          "Yubo Ding"
+        ],
+        "locator": "Section 13, Question 5, page 41, the minimum-equation clause for the Thue–Morse-coupled Stern series. Equation 11.3 on page 34 defines the sequence. Proposition 13 and equation 11.10 on page 38 give the digit matrices.",
+        "path": "README.md",
+        "prior_credit": "Yubo Ding posed Question 5 and gave the recurrence and digit matrices. The Trureturing proof merged in pull request 44647 supplies the signed-minor equation and proves the least order.",
+        "revision": "74d70015dea35bff37d79f047f491e8569b5060b",
+        "sha256": "547b0bdc9eeb046db136919a182c3d11dc5a5cabbc78286d3ab24bd437f06818"
+      },
+      "state": "ready",
+      "target_digest": "3803d6fa425d4b2c44bb9c3a2eb05d21d35bc7051a6b22b5d5c04dc8eb303970"
     }
   }
 }
