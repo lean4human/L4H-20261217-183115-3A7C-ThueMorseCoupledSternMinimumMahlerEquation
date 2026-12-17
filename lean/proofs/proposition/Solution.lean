@@ -14,7 +14,7 @@ private theorem stern_eq_upstream (n : ℕ) : stern n = DingThueMorse.stern n :=
     | zero => simp only [DingThueMorseMahler.stern, DingThueMorse.stern]
     | succ n =>
       cases n with
-      | zero => simp only [DingThueMorseMahler.stern, DingThueMorse.stern]
+      | zero => decide +kernel
       | succ m =>
         simp only [DingThueMorseMahler.stern, DingThueMorse.stern]
         by_cases he : (m + 2) % 2 = 0
