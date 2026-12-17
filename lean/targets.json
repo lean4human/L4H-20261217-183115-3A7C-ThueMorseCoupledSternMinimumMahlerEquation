@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-183115-3A7C-ThueMorseCoupledSternMinimumMahlerEquation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3803d6fa425d4b2c44bb9c3a2eb05d21d35bc7051a6b22b5d5c04dc8eb303970",
+      "source": {
+        "revision": "74d70015dea35bff37d79f047f491e8569b5060b",
+        "path": "README.md",
+        "sha256": "547b0bdc9eeb046db136919a182c3d11dc5a5cabbc78286d3ab24bd437f06818",
+        "authors": [
+          "Yubo Ding"
+        ],
+        "locator": "Section 13, Question 5, page 41, the minimum-equation clause for the Thue–Morse-coupled Stern series. Equation 11.3 on page 34 defines the sequence. Proposition 13 and equation 11.10 on page 38 give the digit matrices.",
+        "prior_credit": "Yubo Ding posed Question 5 and gave the recurrence and digit matrices. The Trureturing proof merged in pull request 44647 supplies the signed-minor equation and proves the least order."
+      },
+      "reading": {
+        "en": {
+          "statement": "For $k\\ge 0$, call\n\n$$\\sum_{i=0}^{k}p_i(x)F\\!\\left(x^{2^i}\\right)=0,\\qquad p_i\\in\\mathbb Q[x],\\quad p_k\\ne 0,$$\n\nan order-$k$ homogeneous scalar $2$-Mahler equation for $F$ in $\\mathbb Q[[x]]$. Prove that the least possible order for the fixed series $F$ below is four. The signed minors below give a candidate for the attaining equation. Prove that its leading coefficient is nonzero and that the displayed coefficients satisfy the equation.",
+          "title": "Minimum homogeneous Mahler order of Ding’s Thue–Morse-coupled Stern series",
+          "value": "The fixed recurrence and scalar equation convention let Lean check both existence at order four and exclusion of every smaller order for this series."
+        },
+        "zh": {
+          "statement": "对 $k\\ge 0$，若在 $\\mathbb Q[[x]]$ 中有\n\n$$\\sum_{i=0}^{k}p_i(x)F\\!\\left(x^{2^i}\\right)=0,\\qquad p_i\\in\\mathbb Q[x],\\quad p_k\\ne 0,$$\n\n则称该式为 $F$ 的 $k$ 阶齐次标量 $2$-Mahler 方程。证明下述固定级数 $F$ 的最小阶为四。下文的带符号子式给出了达到该阶的候选方程。 证明给出的最高阶系数非零，且这些系数确实使方程成立。",
+          "title": "Ding 的 Thue–Morse 耦合 Stern 级数的最小齐次 Mahler 阶",
+          "value": "固定递推式与标量方程的定义后，Lean 可检验该级数有四阶齐次方程，并排除所有更低的阶数。"
+        }
+      }
+    }
+  }
 }
